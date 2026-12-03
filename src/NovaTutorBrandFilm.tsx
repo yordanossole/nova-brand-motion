@@ -1,4 +1,6 @@
 import React from "react";
+import { Audio } from "@remotion/media";
+import { Track, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { TransitionSeries, linearTiming, springTiming } from "@remotion/transitions";
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
@@ -12,9 +14,32 @@ import { ClosingScene } from "./scenes/ClosingScene";
 
 loadBrandFonts();
 
+const Soundtrack: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+
+  return (
+    <Audio
+      name="NovaTutor Soundtrack"
+      src={staticFile("audio/nova-sound.mp3")}
+      loop
+      volume={interpolate(
+        frame,
+        [0, 0.5 * fps, durationInFrames - 1.5 * fps, durationInFrames],
+        [0, 0.85, 0.85, 0],
+        {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        },
+      )}
+    />
+  );
+};
+
 export const NovaTutorBrandFilm: React.FC = () => {
   return (
-    <TransitionSeries>
+    <>
+      <TransitionSeries>
       <TransitionSeries.Sequence name="Opening Monogram" durationInFrames={210}>
         <OpeningScene />
       </TransitionSeries.Sequence>
@@ -54,6 +79,10 @@ export const NovaTutorBrandFilm: React.FC = () => {
       <TransitionSeries.Sequence name="Closing End Card" durationInFrames={180}>
         <ClosingScene />
       </TransitionSeries.Sequence>
-    </TransitionSeries>
+      </TransitionSeries>
+      <Track name="Audio">
+        <Soundtrack />
+      </Track>
+    </>
   );
 };
