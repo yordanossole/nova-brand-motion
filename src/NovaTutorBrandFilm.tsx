@@ -21,7 +21,7 @@ const Soundtrack: React.FC = () => {
   return (
     <Audio
       name="NovaTutor Soundtrack"
-      src={staticFile("audio/nova-sound.mp3")}
+      src={staticFile("audio/nova-sound-2.mp3")}
       loop
       volume={interpolate(
         frame,
